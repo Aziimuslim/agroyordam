@@ -12,3 +12,7 @@
 		-Server
 	}
 }
+
+# Shu serverdagi boshqa loyihalar (masalan VideoMind) o'z saytini /opt/caddy-sites/*.caddy fayliga qo'shadi.
+# Fayl bo'lmasa, Caddy shunchaki ogohlantirish yozadi va AgroYordam odatdagidek ishlaydi.
+import /etc/caddy/sites/*.caddy

@@ -41,8 +41,11 @@ services:
       DOMAIN: ${DOMAIN:?DOMAIN kerak (masalan agroyordam.uz)}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${CADDY_SITES_DIR:-/opt/caddy-sites}:/etc/caddy/sites:ro
       - caddy_data:/data
       - caddy_config:/config
+    # "edge": boshqa loyihalarning veb-servisi shu tarmoqqa ulanadi, Caddy ularga proxy qiladi.
+    networks: [default, edge]
 
   # Har kuni PostgreSQL + rasmlar zaxirasi → ./backups (7 kun) va (sozlansa) server tashqarisidagi S3 xotira (30 kun).
   # Holat: docker compose ... exec backup backup.sh check | Batafsil: docs/BACKUP.md
@@ -67,6 +70,10 @@ services:
       test: ["CMD", "backup.sh", "check"]
       interval: 1h
       start_period: 30m
+
+networks:
+  edge:
+    name: caddy_edge
 
 volumes:
   caddy_data:
